@@ -1,0 +1,40 @@
+.breath-room {
+  --light: .76;
+  --ring: .86;
+  --halo: .27;
+  height: clamp(18rem, min(44vw, 54vh), 36rem);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #2d2019;
+  color: #fff0d5;
+  touch-action: manipulation;
+}
+.breath-room[data-mode="running"] {cursor: pointer}
+.breath-room .lamp, .room-shade {position: absolute; inset: 0; width: 100%; height: 100%}
+.lamp {display: block; object-fit: cover; object-position: 50% 50%; filter: brightness(var(--light))}
+.room-shade {background: linear-gradient(90deg, transparent 32%, rgba(25,17,13,.22) 51%, rgba(24,18,16,.84) 83%)}
+.dial {width: clamp(9rem, 19vw, 15.5rem); aspect-ratio: 1; position: absolute; left: 74%; top: 46%; transform: translate(-50%, -50%); border: 1px solid rgba(255,226,179,.4); border-radius: 50%; display: grid; place-items: center}
+.dial-inner {position: absolute; inset: 4px; border-radius: 50%; border: 1.5px solid rgba(255,222,161,.86); background: radial-gradient(circle, transparent 42%, rgba(236,176,98,.12)); opacity: calc(.33 + var(--halo)); transform: scale(var(--ring)); box-shadow: 0 0 18px rgba(248,190,120,.12)}
+.dial-text {text-align: center; display: grid; gap: .35rem; position: relative; text-shadow: 0 1px 12px rgba(23,13,8,.86)}
+#dial-label {font-weight: 620; font-size: clamp(1.3rem,2.2vw,2rem); letter-spacing: -.07em}
+#dial-time {font-size: .95rem; font-variant-numeric: tabular-nums}
+.breath-counter {position: absolute; right: 1.15rem; bottom: .95rem; display: flex; align-items: center; gap: .6rem; font-size: .9rem; color: #f9f1e9; font-variant-numeric: tabular-nums}
+.lights {display: flex; gap: 4px}
+.lights i {width: 8px; height: 8px; border: 1px solid #f1d8af; border-radius: 50%}
+.lights i.lit {background: #ffdda4; box-shadow: 0 0 5px #ffdda488}
+.breath-controls .action {background: #694626; min-width: 7.5rem}
+.pause-action {background: transparent; border: 1px solid #a7a599; border-radius: 2rem; min-height: 2.8rem; padding: .6rem .9rem; font-size: .95rem}
+.sr-only {position: absolute; clip-path: inset(50%); overflow: hidden; width: 1px; height: 1px; white-space: nowrap}
+@media(max-width: 650px) {
+  .breath-room {height: auto; aspect-ratio: 1.35}
+  .dial {left: 74%; width: 38%; top: 46%}
+  #dial-label {font-size: 1.25rem}
+  #dial-time, .breath-counter {font-size: .82rem}
+  .breath-counter {right: .65rem; bottom: .65rem}
+  .breath-controls .actions {justify-content: flex-end}
+}
+@media(prefers-reduced-motion: reduce) {
+  .dial-inner {transform: none; opacity: .7}
+  .lamp {filter: brightness(.85)}
+}

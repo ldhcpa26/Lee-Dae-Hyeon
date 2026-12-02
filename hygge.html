@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f6ef">
+  <meta name="description" content="휘게 조명의 빛을 따라 5초간 들이쉬고 5초간 내쉬며 세 번의 숨결을 모으는 호흡 게임.">
+  <title>빛의 호흡 · HYGGE — 이대현</title>
+  <link rel="stylesheet" href="games.css"><link rel="stylesheet" href="breath.css">
+  <script defer src="breath.js"></script>
+</head>
+<body class="game-page">
+<header class="mast"><div class="shell mast-inner"><a class="identity" href="./"><i class="brand" aria-hidden="true"></i>Daehyeon Lee</a><nav aria-label="주 메뉴"><a href="./">메인 화면</a><a href="work.html#hygge">작업 노트</a></nav></div></header>
+<main class="shell game-main">
+  <div class="game-heading"><div><p class="project-tag"><i class="stop-icon" aria-hidden="true"></i> STOP / HYGGE</p><h1>빛의 호흡</h1></div><p>빛이 차오르면 들이쉬고, 잦아들면 내쉬어요.</p></div>
+  <section aria-label="빛의 호흡 게임">
+    <div id="room" class="breath-room" data-mode="ready">
+      <img class="lamp" src="assets/hygge-lamp.webp" width="1250" height="886" alt="침대 머리맡에 놓인 물결 무늬 휘게 조명" fetchpriority="high">
+      <div class="room-shade" aria-hidden="true"></div>
+      <div class="dial" aria-hidden="true">
+        <div class="dial-inner"></div><div class="dial-text"><span id="dial-label">호흡 준비</span><span id="dial-time">5초 들숨 · 5초 날숨</span></div>
+      </div>
+      <div class="breath-counter"><span id="counter">숨결 0 / 3</span><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span></div>
+    </div>
+    <div class="controls breath-controls">
+      <div class="feedback"><strong id="instruction">빛이 가장 밝을 때 한 번 눌러주세요.</strong><p id="tip">숨결 세 개를 모으면 한 판이 끝나요.</p></div>
+      <div class="actions"><button type="button" id="pause" class="pause-action" hidden>잠시 멈추기</button><button type="button" id="play" class="action">호흡 시작</button></div>
+    </div>
+    <span id="announce" class="sr-only" role="status" aria-atomic="true"></span>
+    <noscript><p>호흡 게임을 시작하려면 자바스크립트를 켜 주세요.</p></noscript>
+  </section>
+  <div class="game-links"><a class="product-link" href="work.html#hygge" aria-label="관련 디자인 보기 · HYGGE">관련 디자인 보기</a><a href="carmeal.html">카밀 게임으로</a></div>
+</main>
+</body>
+</html>

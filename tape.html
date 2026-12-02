@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="테이프를 풀고 원하는 순간에 멈춰 보세요. 이대현의 디자인 포트폴리오에서 나만의 선 한 조각을 가져갈 수 있습니다.">
+  <title>리듬 테이프 — 이대현</title>
+  <link rel="stylesheet" href="rhythm.css">
+  <script src="rhythm.js" defer></script>
+</head>
+<body>
+<a href="#experience" class="skip">테이프 체험으로 건너뛰기</a>
+<header class="site-head wrap">
+  <a class="identity" href="./" aria-label="이대현 포트폴리오 홈"><span class="brandmark" aria-hidden="true"><i></i><b></b></span>Daehyeon Lee</a>
+  <nav aria-label="주 메뉴"><a href="./">메인 화면</a><a href="work.html#index">작업 노트</a><a href="work.html#about">소개</a></nav>
+</header>
+<main class="wrap">
+  <section class="cover" aria-labelledby="title">
+    <div class="cover-copy">
+      <h1 id="title" lang="en"><span>GO <em>&amp;</em></span> <span>STOP<i>.</i></span></h1>
+      <p class="statement">어디에서 멈출까요?</p>
+      <p class="lead">가느다란 선 하나가 테이프 위를 달립니다.<br>어디서 뜯느냐에 따라 다른 그림이 남아요.</p>
+      <a class="primary" id="begin" href="#experience"><i class="play" aria-hidden="true"></i><span>테이프 풀어보기</span></a>
+    </div>
+    <figure class="hero-photo"><img src="assets/rhythm-tape.webp" width="1536" height="1024" alt="아이보리 마스킹테이프에 그려진 푸른 선. 짧게 뜯은 조각에는 고리가, 길게 뜯은 조각에는 완만한 물결이 남아 있다." fetchpriority="high"><figcaption><span>리듬 테이프</span><span lang="en">Masking tape study</span></figcaption></figure>
+  </section>
+
+  <section id="experience" class="studio" aria-labelledby="studio-title">
+    <div class="studio-head"><div><h2 id="studio-title">나의 테이프</h2><p id="hint">테이프를 풀고, 마음에 드는 선이 절취선에 닿으면 멈춰 보세요.</p></div>
+      <div class="toolbar"><span class="keys"><kbd>Space</kbd> 시작 / 정지</span><button class="switch" id="switch" type="button" aria-pressed="false"><i class="play" aria-hidden="true"></i><span>GO · 풀기</span></button></div>
+    </div>
+    <div class="bench" id="surface" data-state="ready">
+      <div class="measure" aria-hidden="true"></div>
+      <div class="state"><b aria-hidden="true"></b><span id="art-state" lang="en">READY</span></div>
+      <span class="cut-label" aria-hidden="true">절취선</span>
+      <canvas id="ribbon" aria-label="코발트블루 선이 인쇄된 아이보리 테이프">테이프 위를 흐르는 파란 선</canvas>
+      <div class="cut-guide" aria-hidden="true"></div>
+      <span class="gesture">테이프를 길게 눌렀다 놓아도 돼요.</span>
+      <span id="clock" aria-hidden="true">00:00.0</span>
+    </div>
+    <div class="record">
+      <div class="record-label"><h3>뜯어낸 조각</h3><span id="count"></span></div>
+      <p id="empty">첫 조각을 뜯으면 여기에 모여요.</p><ol id="stops" aria-label="이번 방문에 뜯어낸 최근 조각"></ol>
+    </div>
+    <div id="result" hidden>
+      <div class="proof"><div class="proof-paper"><canvas id="piece" role="img" aria-label="선택한 테이프 조각의 파란 선 무늬"></canvas></div><div class="proof-info"><strong id="piece-name"></strong><button type="button" class="text-action" id="download">PNG로 간직하기</button></div></div>
+      <div class="scene"><img id="scene-img" width="260" height="172" alt=""><div><p class="scene-context" id="scene-context"></p><h3 id="scene-title"></h3><p id="scene-note"></p><a id="scene-link" class="text-action" href="work.html#index">작업 노트 열기</a></div></div>
+    </div>
+    <noscript><p>테이프를 움직이려면 자바스크립트를 켜 주세요. <a class="text-action" href="work.html#index">작업 노트 보기</a></p></noscript>
+    <p id="announcement" class="sr" role="status"></p>
+  </section>
+</main>
+<footer class="wrap"><span>이대현 · 디자인 포트폴리오</span><span>2026</span></footer>
+</body>
+</html>
